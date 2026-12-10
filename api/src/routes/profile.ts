@@ -43,6 +43,8 @@ router.put('/', async (req: AuthRequest, res: Response) => {
     full_name,
     mobile,
     designation,
+    subject,
+    organisation,
     current_district_id,
     desired_district_id,
     // Legacy text fields — accepted for backward compat but not trusted for matching
@@ -85,6 +87,9 @@ router.put('/', async (req: AuthRequest, res: Response) => {
   const profileCompleted =
     Boolean(full_name?.trim()) &&
     Boolean(designation) &&
+    Boolean(organisation?.trim()) &&
+    // PRT (primary) teachers teach all subjects; everyone else needs one
+    (designation === 'PRT' || Boolean(subject?.trim())) &&
     Boolean(current_district_id) &&
     Boolean(desired_district_id) &&
     Number(current_district_id) !== Number(desired_district_id);
@@ -96,6 +101,8 @@ router.put('/', async (req: AuthRequest, res: Response) => {
       full_name:           full_name ?? undefined,
       mobile:              mobile    ?? undefined,
       designation:         designation ?? undefined,
+      subject:             subject?.trim() ? subject.trim() : undefined,
+      organisation:        organisation?.trim() ? organisation.trim() : undefined,
       current_district_id: current_district_id ?? undefined,
       desired_district_id: desired_district_id ?? undefined,
       current_dist:        resolvedCurrentDist ?? undefined,
