@@ -4,7 +4,8 @@ import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
-import { ArrowLeftRight, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { UtilityBar, SiteHeader, MenuBar, SiteFooter } from '@/components/site-chrome';
 import Link from 'next/link';
 
 /** Inline Google icon SVG (no external dependency) */
@@ -88,65 +89,54 @@ function LoginContent() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      {/* Header */}
-      <header className="px-4 sm:px-6 h-14 flex items-center border-b border-border">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
-            <ArrowLeftRight className="w-3.5 h-3.5 text-primary-foreground" />
-          </div>
-          <span className="font-semibold text-sm text-foreground">Seva Parivartan</span>
-        </Link>
-      </header>
+    <div className="min-h-screen flex flex-col bg-white">
+      <UtilityBar />
+      <SiteHeader />
+      <MenuBar active="Sign in" />
 
-      {/* Sign-in card */}
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-sm">
-          <div className="mb-8 text-center">
-            <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center mx-auto mb-4">
-              <ArrowLeftRight className="w-6 h-6 text-primary-foreground" />
-            </div>
-            <h1 className="text-xl font-bold text-foreground mb-1">
-              Sign in to Seva Parivartan
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Find your mutual transfer match across 750+ districts.
-            </p>
-          </div>
+      <main className="flex-1 bg-cream px-4 py-12">
+        <div className="w-full max-w-md mx-auto bg-white border border-border border-t-4 border-t-navy px-6 sm:px-8 py-8">
+          <h1 className="font-heading text-[22px] font-bold text-navy-dark mb-1.5">
+            Sign in to Seva Parivartan
+          </h1>
+          <p className="text-sm text-muted-foreground mb-6">
+            Sign in with your Google account to see your mutual transfer
+            matches. New here? The same button creates your account.
+          </p>
 
-          <div className="border border-border rounded-lg bg-card p-6 space-y-4">
-            {error && (
-              <p
-                role="alert"
-                className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-md px-3 py-2"
-              >
-                {error}
-              </p>
-            )}
-
-            <Button
-              id="google-signin-btn"
-              onClick={handleGoogleLogin}
-              disabled={loading}
-              variant="outline"
-              className="w-full h-10 gap-3 font-medium"
+          {error && (
+            <p
+              role="alert"
+              className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-sm px-3 py-2 mb-4"
             >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <GoogleIcon />
-              )}
-              {loading ? 'Redirecting to Google...' : 'Continue with Google'}
-            </Button>
-
-            <p className="text-xs text-muted-foreground text-center leading-relaxed">
-              By continuing, you agree to use this service for legitimate
-              mutual transfer purposes. Your Google profile name and email
-              will be used to create your account.
+              {error}
             </p>
-          </div>
+          )}
+
+          <Button
+            id="google-signin-btn"
+            onClick={handleGoogleLogin}
+            disabled={loading}
+            variant="outline"
+            className="w-full h-11 gap-3 font-medium border-[#b9c2cc] text-[15px]"
+          >
+            {loading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <GoogleIcon />
+            )}
+            {loading ? 'Redirecting to Google...' : 'Continue with Google'}
+          </Button>
+
+          <p className="text-xs text-muted-foreground leading-relaxed mt-5">
+            By continuing, you agree to use this service for legitimate
+            mutual transfer purposes. Your Google profile name and email
+            will be used to create your account.
+          </p>
         </div>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
