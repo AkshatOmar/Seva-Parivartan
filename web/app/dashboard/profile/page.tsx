@@ -131,7 +131,7 @@ function ProfileContent() {
     <div>
       {/* Welcome banner for first-time OAuth users */}
       {isWelcome && (
-        <div className="mb-6 flex items-start gap-3 bg-accent/60 border border-accent rounded-lg px-4 py-3">
+        <div className="mb-6 flex items-start gap-3 bg-[#fdf6ec] border border-[#ecd9b8] border-l-[5px] border-l-saffron px-4 py-3">
           <CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium text-foreground">Welcome to Seva Parivartan!</p>
@@ -143,13 +143,13 @@ function ProfileContent() {
       )}
 
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-foreground mb-1">My profile</h1>
+        <h1 className="font-heading text-[21px] font-bold text-navy-dark mb-1">My profile</h1>
         <p className="text-sm text-muted-foreground">
           Keep your details up to date so we can find accurate matches.
         </p>
       </div>
 
-      <form onSubmit={save} className="border border-border rounded-lg bg-card p-5 sm:p-6 space-y-5 max-w-lg">
+      <form onSubmit={save} className="border border-border bg-white p-6 space-y-5 max-w-xl">
 
         {/* Full name */}
         <div className="space-y-1.5">
@@ -193,7 +193,7 @@ function ProfileContent() {
             value={form.designation ?? ''}
             onChange={e => set('designation', e.target.value as ProfileForm['designation'])}
             required
-            className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex h-9 w-full rounded-sm border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <option value="">Select designation</option>
             {DESIGNATIONS.map(d => <option key={d} value={d}>{d}</option>)}
@@ -210,7 +210,7 @@ function ProfileContent() {
             value={form.organisation}
             onChange={e => set('organisation', e.target.value)}
             required
-            className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex h-9 w-full rounded-sm border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <option value="">Select organisation</option>
             {ORGANISATIONS.map(o => <option key={o} value={o}>{o}</option>)}
@@ -231,7 +231,7 @@ function ProfileContent() {
               value={form.subject}
               onChange={e => set('subject', e.target.value)}
               required
-              className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex h-9 w-full rounded-sm border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <option value="">Select subject</option>
               {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
@@ -250,7 +250,7 @@ function ProfileContent() {
               value={form.current_district_id}
               onChange={e => set('current_district_id', e.target.value === '' ? '' : Number(e.target.value))}
               required
-              className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex h-9 w-full rounded-sm border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <option value="">Select district</option>
               {districts.filter(d => d.is_active).map(d => (
@@ -268,7 +268,7 @@ function ProfileContent() {
               value={form.desired_district_id}
               onChange={e => set('desired_district_id', e.target.value === '' ? '' : Number(e.target.value))}
               required
-              className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="flex h-9 w-full rounded-sm border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <option value="">Select district</option>
               {districts.filter(d => d.is_active).map(d => (
