@@ -8,7 +8,7 @@ const router = Router();
 // Mobile is included here; the API decides whether to expose it
 // based on connection status before sending to the client.
 const PROFILE_SELECT =
-  'id, full_name, designation, mobile, current_dist, desired_dist, current_district_id, desired_district_id';
+  'id, full_name, designation, subject, organisation, mobile, current_dist, desired_dist, current_district_id, desired_district_id';
 
 const CONNECTION_SELECT = `
   id, status, message, created_at, responded_at,
