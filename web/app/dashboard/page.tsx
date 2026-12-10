@@ -77,7 +77,7 @@ export default function DashboardPage() {
       <div className="mb-6">
         <h1 className="text-xl font-bold text-foreground mb-1">Your matches</h1>
         <p className="text-sm text-muted-foreground">
-          Teachers who want to transfer to your district and whose district you want — same designation.
+          Teachers who want to transfer to your district and whose district you want — same designation, subject, and organisation.
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function DashboardPage() {
           <Search className="w-8 h-8 text-muted-foreground/50 mx-auto mb-3" />
           <p className="font-medium text-foreground mb-1">No matches found</p>
           <p className="text-sm text-muted-foreground max-w-xs mx-auto mb-4">
-            Make sure your profile has your current district, desired district, and designation filled in.
+            Make sure your profile has your current district, desired district, designation, subject, and organisation filled in.
           </p>
           <Link href="/dashboard/profile">
             <Button variant="outline" size="sm">
@@ -119,8 +119,13 @@ export default function DashboardPage() {
                   </div>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <Badge variant="secondary" className="text-xs font-normal">
-                      {match.designation}
+                      {match.designation}{match.subject ? ` · ${match.subject}` : ''}
                     </Badge>
+                    {match.organisation && (
+                      <Badge variant="outline" className="text-xs font-normal">
+                        {match.organisation}
+                      </Badge>
+                    )}
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
                       {match.current_district_name}
                       <ArrowRight className="w-3 h-3" />
