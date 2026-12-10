@@ -3,7 +3,10 @@
   "services": {
     "api": {
       "root": "api",
-      "framework": "express"
+      "framework": "express",
+      "entrypoint": "dist/index.js",
+      "installCommand": "npm install --include=dev",
+      "buildCommand": "npm run build"
     },
     "web": {
       "root": "web",
