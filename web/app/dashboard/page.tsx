@@ -75,14 +75,14 @@ export default function DashboardPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-foreground mb-1">Your matches</h1>
+        <h1 className="font-heading text-[21px] font-bold text-navy-dark mb-1">Your matches</h1>
         <p className="text-sm text-muted-foreground">
           Teachers who want to transfer to your district and whose district you want — same designation, subject, and organisation.
         </p>
       </div>
 
       {matches.length === 0 ? (
-        <div className="border border-dashed border-border rounded-lg py-14 px-6 text-center">
+        <div className="border border-border bg-cream py-12 px-6 text-center">
           <Search className="w-8 h-8 text-muted-foreground/50 mx-auto mb-3" />
           <p className="font-medium text-foreground mb-1">No matches found</p>
           <p className="text-sm text-muted-foreground max-w-xs mx-auto mb-4">
@@ -96,7 +96,7 @@ export default function DashboardPage() {
           </Link>
         </div>
       ) : (
-        <div className="border border-border rounded-lg divide-y divide-border overflow-hidden">
+        <div className="space-y-3.5">
           {matches.map(match => {
             const alreadySent = sent.has(match.id);
             const isSending = sendingId === match.id;
@@ -104,11 +104,11 @@ export default function DashboardPage() {
             return (
               <div
                 key={match.id}
-                className="bg-card px-4 py-3.5 sm:px-5 flex items-center justify-between gap-4"
+                className="bg-white border border-border px-[18px] py-4 flex items-center justify-between gap-4 flex-wrap"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 mb-0.5">
-                    <p className="font-medium text-foreground text-sm truncate">
+                    <p className="font-semibold text-foreground text-base truncate">
                       {match.full_name}
                     </p>
                     {match.verification_status === 'verified' && (
@@ -118,11 +118,11 @@ export default function DashboardPage() {
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <Badge variant="secondary" className="text-xs font-normal">
+                    <Badge variant="secondary" className="text-xs font-normal rounded-sm border border-[#d5dee8]">
                       {match.designation}{match.subject ? ` · ${match.subject}` : ''}
                     </Badge>
                     {match.organisation && (
-                      <Badge variant="outline" className="text-xs font-normal">
+                      <Badge variant="outline" className="text-xs font-normal rounded-sm">
                         {match.organisation}
                       </Badge>
                     )}
@@ -144,9 +144,9 @@ export default function DashboardPage() {
                   {isSending ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : alreadySent ? (
-                    'Requested'
+                    'Request sent'
                   ) : (
-                    'Connect'
+                    'Send request'
                   )}
                 </Button>
               </div>
@@ -154,6 +154,11 @@ export default function DashboardPage() {
           })}
         </div>
       )}
+
+      <div className="bg-[#fdf6ec] border border-[#ecd9b8] border-l-[5px] border-l-saffron px-5 py-3.5 text-sm text-[#4a3b22] mt-6">
+        <b className="text-[#7a4d12]">Note:</b> Mobile numbers are shown only
+        after the other teacher accepts your request.
+      </div>
     </div>
   );
 }
