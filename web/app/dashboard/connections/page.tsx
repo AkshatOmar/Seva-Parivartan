@@ -90,7 +90,7 @@ export default function ConnectionsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-xl font-bold text-foreground">Connections</h1>
+      <h1 className="font-heading text-[21px] font-bold text-navy-dark">Connections</h1>
 
       {/* ── Received ─────────────────────────────── */}
       <section>
@@ -101,18 +101,18 @@ export default function ConnectionsPage() {
         {received.length === 0 ? (
           <EmptyState text="No requests received yet" />
         ) : (
-          <div className="border border-border rounded-lg divide-y divide-border overflow-hidden">
+          <div className="space-y-3.5">
             {received.map(c => (
               <div
                 key={c.id}
-                className="bg-card px-4 py-3.5 sm:px-5 flex items-center justify-between gap-4"
+                className="bg-white border border-border px-[18px] py-4 flex items-center justify-between gap-4 flex-wrap"
               >
                 <div className="min-w-0">
                   <p className="font-medium text-foreground text-sm truncate">
                     {c.requester?.full_name}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1">
-                    <Badge variant="secondary" className="text-xs font-normal">
+                    <Badge variant="secondary" className="text-xs font-normal rounded-sm border border-[#d5dee8]">
                       {c.requester?.designation}
                     </Badge>
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -156,7 +156,7 @@ export default function ConnectionsPage() {
                     </Button>
                   </div>
                 ) : (
-                  <Badge variant={statusVariant(c.status)} className="shrink-0 capitalize">
+                  <Badge variant={statusVariant(c.status)} className="shrink-0 capitalize rounded-sm">
                     {statusLabel(c.status)}
                   </Badge>
                 )}
@@ -175,18 +175,18 @@ export default function ConnectionsPage() {
         {sent.length === 0 ? (
           <EmptyState text="You haven't sent any requests yet" />
         ) : (
-          <div className="border border-border rounded-lg divide-y divide-border overflow-hidden">
+          <div className="space-y-3.5">
             {sent.map(c => (
               <div
                 key={c.id}
-                className="bg-card px-4 py-3.5 sm:px-5 flex items-center justify-between gap-4"
+                className="bg-white border border-border px-[18px] py-4 flex items-center justify-between gap-4 flex-wrap"
               >
                 <div className="min-w-0">
                   <p className="font-medium text-foreground text-sm truncate">
                     {c.target?.full_name}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1">
-                    <Badge variant="secondary" className="text-xs font-normal">
+                    <Badge variant="secondary" className="text-xs font-normal rounded-sm border border-[#d5dee8]">
                       {c.target?.designation}
                     </Badge>
                     <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -204,7 +204,7 @@ export default function ConnectionsPage() {
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <Badge variant={statusVariant(c.status)} className="capitalize">
+                  <Badge variant={statusVariant(c.status)} className="capitalize rounded-sm">
                     {statusLabel(c.status)}
                   </Badge>
                   {/* Allow withdrawal of pending requests */}
@@ -234,7 +234,7 @@ export default function ConnectionsPage() {
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div className="border border-dashed border-border rounded-lg py-10 px-6 text-center">
+    <div className="border border-border bg-cream py-10 px-6 text-center">
       <Inbox className="w-6 h-6 text-muted-foreground/40 mx-auto mb-2" />
       <p className="text-sm text-muted-foreground">{text}</p>
     </div>
