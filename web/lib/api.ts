@@ -111,6 +111,8 @@ export interface Profile {
   full_name: string;
   mobile: string;
   designation: 'PGT' | 'TGT' | 'PRT' | 'Lecturer' | null;
+  subject: string | null;
+  organisation: string | null;
   // Legacy free-text (kept for backward compat during migration)
   current_dist: string;
   desired_dist: string;
@@ -131,6 +133,8 @@ export interface MatchProfile {
   id: string;
   full_name: string;
   designation: Profile['designation'];
+  subject: string | null;
+  organisation: string | null;
   current_district_id: number | null;
   current_district_name: string;
   current_district_state: string;
