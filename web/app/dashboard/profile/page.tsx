@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { Suspense, useEffect, useState } from 'react';
 import { api, Profile, District } from '@/lib/api';
@@ -11,10 +11,29 @@ import { Loader2, CheckCircle } from 'lucide-react';
 
 const DESIGNATIONS = ['PGT', 'TGT', 'PRT', 'Lecturer'] as const;
 
+const ORGANISATIONS = [
+  'Kendriya Vidyalaya Sangathan (KVS)',
+  'Navodaya Vidyalaya Samiti (NVS)',
+  'State Government School',
+  'Sainik School',
+  'Railway School',
+  'Other',
+] as const;
+
+const SUBJECTS = [
+  'Hindi', 'English', 'Mathematics', 'Physics', 'Chemistry', 'Biology',
+  'Science', 'Social Science', 'History', 'Geography', 'Political Science',
+  'Economics', 'Commerce', 'Computer Science', 'Sanskrit', 'Urdu',
+  'Physical Education', 'Art', 'Music', 'Home Science', 'Agriculture',
+  'Other',
+] as const;
+
 type ProfileForm = {
   full_name: string;
   mobile: string;
   designation: Profile['designation'] | '';
+  subject: string;
+  organisation: string;
   current_district_id: number | '';
   desired_district_id: number | '';
 };
@@ -29,7 +48,7 @@ function ProfileContent() {
   const isWelcome = searchParams.get('welcome') === '1';
 
   const [form, setForm] = useState<ProfileForm>({
-    full_name: '', mobile: '', designation: '',
+    full_name: '', mobile: '', designation: '', subject: '', organisation: '',
     current_district_id: '', desired_district_id: '',
   });
   const [districts, setDistricts] = useState<District[]>([]);
@@ -49,6 +68,8 @@ function ProfileContent() {
           full_name: p.full_name || '',
           mobile: p.mobile || '',
           designation: p.designation || '',
+          subject: p.subject || '',
+          organisation: p.organisation || '',
           current_district_id: p.current_district_id ?? '',
           desired_district_id: p.desired_district_id ?? '',
         });
@@ -79,6 +100,8 @@ function ProfileContent() {
         full_name: form.full_name,
         mobile: form.mobile,
         designation: (form.designation || null) as Profile['designation'],
+        subject: form.subject || null,
+        organisation: form.organisation || null,
         current_district_id: form.current_district_id === '' ? null : Number(form.current_district_id),
         desired_district_id: form.desired_district_id === '' ? null : Number(form.desired_district_id),
       });
@@ -176,6 +199,45 @@ function ProfileContent() {
             {DESIGNATIONS.map(d => <option key={d} value={d}>{d}</option>)}
           </select>
         </div>
+
+        {/* Organisation */}
+        <div className="space-y-1.5">
+          <Label htmlFor="prof-organisation">
+            Organisation <span className="text-destructive">*</span>
+          </Label>
+          <select
+            id="prof-organisation"
+            value={form.organisation}
+            onChange={e => set('organisation', e.target.value)}
+            required
+            className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <option value="">Select organisation</option>
+            {ORGANISATIONS.map(o => <option key={o} value={o}>{o}</option>)}
+          </select>
+          <p className="text-xs text-muted-foreground">
+            Mutual transfer is only possible within the same organisation.
+          </p>
+        </div>
+
+        {/* Subject (not needed for PRT primary teachers) */}
+        {form.designation !== 'PRT' && (
+          <div className="space-y-1.5">
+            <Label htmlFor="prof-subject">
+              Subject <span className="text-destructive">*</span>
+            </Label>
+            <select
+              id="prof-subject"
+              value={form.subject}
+              onChange={e => set('subject', e.target.value)}
+              required
+              className="flex h-9 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-sm transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <option value="">Select subject</option>
+              {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </div>
+        )}
 
         {/* Districts */}
         <div className="grid sm:grid-cols-2 gap-4">
