@@ -3,14 +3,14 @@
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowLeftRight, Users, UserCircle, LogOut, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Loader2 } from 'lucide-react';
+import { UtilityBar, SiteHeader, SiteFooter } from '@/components/site-chrome';
 import { createClient } from '@/lib/supabase/client';
 
 const nav = [
-  { href: '/dashboard',             label: 'Matches',     icon: ArrowLeftRight },
-  { href: '/dashboard/connections', label: 'Connections', icon: Users },
-  { href: '/dashboard/profile',     label: 'Profile',     icon: UserCircle },
+  { href: '/dashboard',             label: 'My matches' },
+  { href: '/dashboard/connections', label: 'Connections' },
+  { href: '/dashboard/profile',     label: 'My profile' },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -58,63 +58,49 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
-      {/* Top nav */}
-      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
-                <ArrowLeftRight className="w-3.5 h-3.5 text-primary-foreground" />
-              </div>
-              <span className="font-semibold text-sm text-foreground hidden sm:inline">
-                Seva Parivartan
-              </span>
-            </Link>
-
-            <nav className="flex items-center gap-0.5">
-              {nav.map(({ href, label, icon: Icon }) => {
-                const isActive = pathname === href;
-                return (
-                  <Link key={href} href={href}>
-                    <Button
-                      variant={isActive ? 'secondary' : 'ghost'}
-                      size="sm"
-                      className={isActive ? 'font-medium' : 'text-muted-foreground'}
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span className="hidden sm:inline">{label}</span>
-                    </Button>
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {userEmail && (
-              <span className="text-xs text-muted-foreground hidden md:inline truncate max-w-[160px]">
-                {userEmail}
-              </span>
-            )}
-            <Button
+    <div className="min-h-screen flex flex-col bg-white">
+      <UtilityBar
+        right={
+          <>
+            {userEmail && <span className="hidden sm:inline">{userEmail}</span>}
+            <button
               id="signout-btn"
-              variant="ghost"
-              size="sm"
               onClick={logout}
-              className="text-muted-foreground"
+              className="text-white hover:underline cursor-pointer"
             >
-              <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Sign out</span>
-            </Button>
-          </div>
-        </div>
-      </header>
+              Sign out
+            </button>
+          </>
+        }
+      />
+      <SiteHeader compact />
 
-      {/* Page content */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {children}
-      </main>
+      <div className="flex-1 w-full max-w-6xl mx-auto grid md:grid-cols-[210px_1fr]">
+        {/* Side menu */}
+        <aside className="bg-[#f1f4f8] border-b md:border-b-0 md:border-r border-border md:py-5 flex md:block overflow-x-auto">
+          {nav.map(({ href, label }) => {
+            const isActive = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`block px-5 py-2.5 text-[14.5px] whitespace-nowrap border-b-[3px] md:border-b-0 md:border-l-4 ${
+                  isActive
+                    ? 'bg-white border-saffron text-navy font-semibold'
+                    : 'border-transparent text-[#333] hover:bg-[#e8edf3]'
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </aside>
+
+        {/* Page content */}
+        <main className="px-4 sm:px-7 py-6 sm:py-7 min-w-0">{children}</main>
+      </div>
+
+      <SiteFooter />
     </div>
   );
 }
